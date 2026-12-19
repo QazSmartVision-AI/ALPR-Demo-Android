@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">ALPR Demo</string>
+    <!-- Shown under the brand line on the home screen, so the brand isn't repeated. -->
+    <string name="home_title">ALPR Demo</string>
+    <string name="brand_name">QazSmartVision.AI</string>
+    <string name="home_tagline">On-device vehicle and license plate recognition</string>
+
+    <string name="live_title">Live camera</string>
+    <string name="live_subtitle">Read vehicles and plates from the camera</string>
+    <string name="gallery_title">Gallery</string>
+    <string name="gallery_subtitle">Choose a photo with vehicles or plates</string>
+
+    <string name="live_status_start">Starting camera…</string>
+    <string name="live_status_ready">Point the camera at a vehicle or license plate.</string>
+    <string name="live_status_no_permission">Camera permission is needed for the live view.</string>
+    <string name="live_status_result">%1$d vehicles, %2$d plates  (%3$d ms)</string>
+    <string name="live_status_error">Error: %1$s</string>
+    <string name="no_plate">no plate</string>
+
+    <string name="gallery_choose">Choose photo</string>
+    <string name="gallery_hint">Choose a photo with vehicles or license plates.</string>
+    <string name="gallery_recognizing">Recognizing…</string>
+    <string name="gallery_failed">Could not read the photo: %1$s</string>
+    <string name="gallery_summary_size">%1$dx%2$d, %3$d ms</string>
+    <string name="gallery_summary_counts">Vehicles: %1$d   Plates: %2$d</string>
+    <string name="gallery_review">  (review)</string>
+    <string name="gallery_country_unknown">unknown country</string>
+    <string name="gallery_country_region">%1$s / %2$s</string>
+    <string name="detail_vehicle">Vehicle · detection %1$s</string>
+    <string name="detail_make_model">Make / model: %1$s (%2$s)</string>
+    <string name="detail_color">Color: %1$s (%2$s)</string>
+    <string name="detail_body">Body style: %1$s (%2$s)</string>
+    <string name="detail_plate">Plate %1$s</string>
+    <string name="detail_detection">Detection: %1$s</string>
+    <string name="detail_country">Country: %1$s (%2$s)</string>
+    <string name="detail_region">Region: %1$s</string>
+    <string name="detail_reading">Reading: overall %1$s · mean character %2$s · lowest %3$s</string>
+    <string name="detail_review">Needs review</string>
+    <string name="detail_unknown">unknown</string>
+    <string name="live_reading">reading %1$s</string>
+    <string name="vehicle_generic">Vehicle</string>
+  
+    <!-- Home, settings, quickstart and license (same wording as the iOS demo) -->
+    <string name="back">Back</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_vehicle_section">Vehicle</string>
+    <string name="settings_colour">Colour</string>
+    <string name="settings_make_model">Make and model</string>
+    <string name="settings_body_style">Body style</string>
+    <string name="settings_vehicle_footer">Details read for each vehicle. Detection of vehicles and plates always runs.</string>
+    <string name="settings_plate_section">Plate</string>
+    <string name="settings_country">Country</string>
+    <string name="settings_plates">Plates</string>
+    <string name="settings_all_plates">All plates</string>
+    <string name="settings_only_in_vehicle">Only plates on a vehicle</string>
+    <string name="settings_plate_footer">“Only plates on a vehicle” drops plates that are not inside a detected vehicle.</string>
+    <string name="settings_thresholds">Thresholds</string>
+    <string name="settings_detection">Vehicle and plate detection: %1$s</string>
+    <string name="settings_reading">Minimum reading confidence: %1$s</string>
+    <string name="settings_threshold_footer">Higher detection values find fewer objects. Higher reading values hide uncertain plate text.</string>
+    <string name="settings_reset">Reset to defaults</string>
+    <string name="quickstart_title">Quickstart</string>
+    <string name="quickstart_home_subtitle">How to add the SDK and read a first result</string>
+    <string name="quickstart_intro">Read vehicles and license plates on the device, in a photo or a camera frame.</string>
+    <string name="license_title">License</string>
+    <string name="license_checking">Checking…</string>
+    <string name="license_active">Activated</string>
+    <string name="license_missing">No license · add one to assets/licenses.properties</string>
+    <string name="license_failed">Not activated · %1$s</string>
+    <string name="live_status_size">%1$dx%2$d  ·  %3$d vehicles, %4$d plates  (%5$d ms)</string>
+</resources>
