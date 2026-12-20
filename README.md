@@ -2,7 +2,7 @@
 
 <img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
-# Vehicle and License Plate Recognition SDK — Android sample
+# Vehicle Recognition SDK — Android sample
 
 Everything runs on the device, with no network connection.
 
@@ -17,7 +17,7 @@ Everything runs on the device, with no network connection.
 
 ## Sample app
 
-This repository contains the prebuilt Vehicle Recognition SDK (`libs/alprsdk-release.aar`) and one sample app, **Vehicle Recognition Demo**
+This repository contains the prebuilt Vehicle Recognition SDK (`libs/alprsdk-release.aar`) and one sample app, **ALPR Demo**
 (`demo` module). Use the live camera or choose a photo to detect vehicles and read license plates.
 
 <p align="center">
@@ -58,12 +58,13 @@ adb install -r demo/build/outputs/apk/debug/demo-debug.apk
 
 The demo uses the AAR in `libs/`.
 
-- **One engine.** `Recognizer.get(context)` creates the engine once, and every screen shares it. The SDK checks the
-  license when the engine is created. A failed check leaves no engine, so the next call checks again.
+- **One engine.** The app creates the engine once, and every screen shares it.
 - **Off the main thread.** `recognize` is called from worker threads: the camera analyser and the gallery's
   background executor.
 - **Settings.** `AppSettings` reads and writes the settings. The live camera reads them on every frame, and the
   gallery reads its photo again when a setting has changed.
+
+For the full API (options, thresholds, regions, results), see the [SDK README](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS#readme).
 
 ## Licenses
 
@@ -83,20 +84,6 @@ with your company name and work email. The sign-in code arrives by email. Then:
 **Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
 [info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need, and your application
 IDs. Our team issues the license after payment.
-
-### Licenses in the samples
-
-The demo reads its license in three steps:
-
-1. `demo/src/main/assets/licenses.properties` holds one line per application ID:
-
-   ```properties
-   ai.qazsmartvision.alpr.demo=QSVL1.…
-   ```
-
-2. `Licenses.forApp(context)` reads the entry for the app's package name.
-
-3. `Recognizer.get(context)` passes it to `Alpr.create` the first time the engine is needed, on a worker thread.
 
 ## Support
 
