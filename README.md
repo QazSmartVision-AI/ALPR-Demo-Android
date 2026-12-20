@@ -24,7 +24,7 @@ This repository contains the prebuilt Vehicle Recognition SDK (`libs/alprsdk-rel
   <img src="https://raw.githubusercontent.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/91f0c14d40bf54bc3733f134b49e3fbed6494c8a/docs/videos/ios-preview.gif" width="640" alt="iOS demo detecting vehicles and reading license plates in highway traffic">
 </p>
 
-The Android and iOS sample apps share the same interface. In the gallery example below, the app detects three vehicles and reads one license plate.
+The sample apps share the same interface. In the gallery example below, the app detects three vehicles and reads one license plate.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/91f0c14d40bf54bc3733f134b49e3fbed6494c8a/docs/screenshots/ios-home.png"><img src="https://raw.githubusercontent.com/QazSmartVision-AI/ALPR-SDK-Android-iOS/91f0c14d40bf54bc3733f134b49e3fbed6494c8a/docs/screenshots/ios-home.png" width="24%" alt="ALPR Demo home screen with live camera and gallery options"></a>
