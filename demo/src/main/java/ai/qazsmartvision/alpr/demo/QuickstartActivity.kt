@@ -78,7 +78,16 @@ class QuickstartActivity : AppCompatActivity() {
                 "minRecognitionScore (0.1): plates with a lower reading score are dropped.",
             ),
         ))
-        body.addView(step(6, "Troubleshooting",
+        body.addView(step(6, "Region",
+            text("Recognize only part of the image. The four values are fractions (0 to 1) of the width and height. A vehicle is kept when it touches the region, and plates are read only from kept vehicles. Leave region out to read the whole image."),
+            code("""
+                val result = alpr.recognize(
+                    bitmap,
+                    region = AlprRegion(left = 0.2f, top = 0.4f, right = 0.8f, bottom = 1f),
+                )
+            """),
+        ))
+        body.addView(step(7, "Troubleshooting",
             bullets(
                 "License error (AlprLicenseException): the license is missing, is for another package name, or has expired. The message says which.",
                 "Missing models or native library: check that the AAR is in libs/ and that the app's ABIs are included.",
