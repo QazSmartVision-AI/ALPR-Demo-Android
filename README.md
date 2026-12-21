@@ -61,6 +61,7 @@ The demo uses the AAR in `libs/`.
 - **One engine.** The app creates the engine once, and every screen shares it.
 - **Off the main thread.** `recognize` is called from worker threads: the camera analyser and the gallery's
   background executor.
+- **Live camera.** Frames go to the SDK as YUV 4:2:0 from CameraX (`recognizeYuv420`). The SDK converts them natively, so the screen does not build a bitmap.
 - **Settings.** `AppSettings` reads and writes the settings. The live camera reads them on every frame, and the
   gallery reads its photo again when a setting has changed.
 

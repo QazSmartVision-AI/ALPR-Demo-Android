@@ -24,6 +24,7 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
+import ai.qazsmartvision.alprsdk.YuvFrame
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -102,7 +103,7 @@ class LiveActivity : ComponentActivity() {
             val analysis = ImageAnalysis.Builder()
                 .setResolutionSelector(resolution)
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
                 .build()
             analysis.setAnalyzer(analysisExecutor) { frame -> analyze(frame) }
             cameraProvider.unbindAll()
@@ -113,11 +114,13 @@ class LiveActivity : ComponentActivity() {
 
     private fun analyze(frame: ImageProxy) {
         try {
-            val bitmap = frame.toUprightBitmap()
+            // The camera frame goes to the SDK as YUV; the SDK converts it and turns it upright.
+            val yuv = frame.toYuvFrame()
             val start = System.nanoTime()
             // Settings are read on every frame, so a change applies to the next frame.
-            val result = Recognizer.get(this).recognize(
-                bitmap,
+            val result = Recognizer.get(this).recognizeYuv420(
+                yuv,
+                rotation = frame.imageInfo.rotationDegrees,
                 options = AppSettings.options(this),
                 thresholds = AppSettings.thresholds(this),
             )
@@ -129,7 +132,7 @@ class LiveActivity : ComponentActivity() {
                 result.plates.firstOrNull()?.let { append("\n").append(Details.plateLine(this@LiveActivity, it)) }
             }
             main.post {
-                overlay.show(result, bitmap.width, bitmap.height)
+                overlay.show(result, result.width, result.height)
                 status.text = summary
             }
         } catch (e: Exception) {
@@ -139,17 +142,22 @@ class LiveActivity : ComponentActivity() {
         }
     }
 
-    /** Copies the RGBA frame into an upright bitmap, honoring its row padding and rotation. */
-    private fun ImageProxy.toUprightBitmap(): Bitmap {
-        val plane = planes[0]
-        val wideWidth = plane.rowStride / plane.pixelStride
-        val wide = Bitmap.createBitmap(wideWidth, height, Bitmap.Config.ARGB_8888)
-        plane.buffer.rewind()
-        wide.copyPixelsFromBuffer(plane.buffer)
-        val cropped = Bitmap.createBitmap(wide, 0, 0, width, height)
-        val rotation = imageInfo.rotationDegrees
-        if (rotation == 0) return cropped
-        val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
-        return Bitmap.createBitmap(cropped, 0, 0, cropped.width, cropped.height, matrix, true)
+    /** The Y, U and V planes of the frame, with their strides, as the SDK reads them. */
+    private fun ImageProxy.toYuvFrame(): YuvFrame {
+        fun bytes(plane: ImageProxy.PlaneProxy): ByteArray {
+            val buffer = plane.buffer
+            buffer.rewind()
+            return ByteArray(buffer.remaining()).also { buffer.get(it) }
+        }
+        val y = planes[0]
+        val u = planes[1]
+        val v = planes[2]
+        return YuvFrame(
+            width = width,
+            height = height,
+            y = bytes(y), yRowStride = y.rowStride,
+            u = bytes(u), uRowStride = u.rowStride, uPixelStride = u.pixelStride,
+            v = bytes(v), vRowStride = v.rowStride, vPixelStride = v.pixelStride,
+        )
     }
 }
