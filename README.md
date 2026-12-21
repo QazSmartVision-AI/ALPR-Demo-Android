@@ -17,7 +17,7 @@ Everything runs on the device, with no network connection.
 
 ## Sample app
 
-This repository contains the prebuilt Vehicle Recognition SDK (`libs/alprsdk-release.aar`) and one sample app, **ALPR Demo**
+This repository contains the prebuilt Vehicle Recognition SDK (`libs/qsvalpr.aar`) and one sample app, **ALPR Demo**
 (`demo` module). Use the live camera or choose a photo to detect vehicles and read license plates.
 
 <p align="center">

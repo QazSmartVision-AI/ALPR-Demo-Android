@@ -27,7 +27,7 @@ kotlin {
 }
 dependencies {
     // The ALPR SDK (models, native library and labels are inside the AAR).
-    implementation files("$rootDir/libs/alprsdk-release.aar")
+    implementation files("$rootDir/libs/qsvalpr.aar")
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.8.0'
     implementation 'androidx.exifinterface:exifinterface:1.3.2'

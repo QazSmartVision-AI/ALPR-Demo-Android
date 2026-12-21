@@ -35,7 +35,7 @@ class QuickstartActivity : AppCompatActivity() {
         body.addView(text(getString(R.string.quickstart_intro), 15f, secondary = true))
 
         body.addView(step(1, "Add the SDK",
-            text("Copy alprsdk-release.aar into libs/ and add it to the app: implementation files(\"libs/alprsdk-release.aar\"). The models and the native library are inside the AAR."),
+            text("Copy qsvalpr.aar into libs/ and add it to the app: implementation files(\"libs/qsvalpr.aar\"). The models and the native library are inside the AAR."),
             text("Add your license to assets/licenses.properties, on one line under the app's package name. The SDK checks it when the engine is created."),
         ))
         body.addView(step(2, "Recognize a photo",
